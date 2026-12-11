@@ -1,0 +1,168 @@
+<!CTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skolas sporta diena – Ātruma kalkulators</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background: white;
+        }
+        h2 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #334155;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        input:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+        .atras-pogas {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .atras-pogas button {
+            flex: 1;
+            padding: 6px;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .atras-pogas button:hover {
+            background-color: #cbd5e1;
+        }
+        .aprekinat-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .aprekinat-btn:hover {
+            background-color: #15803d;
+        }
+        #rezultats {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            display: none;
+        }
+        .veiksmigs {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .kluda {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        .lielais-skaitlis {
+            font-size: 26px;
+            font-weight: bold;
+            display: block;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🏃‍♂️ Skolas sporta diena</h2>
+
+    <div class="form-group">
+        <label for="distance">Distance (metros):</label>
+        <div class="atras-pogas">
+            <button type="button" onclick="iestatitDistanci(60)">60 m</button>
+            <button type="button" onclick="iestatitDistanci(100)">100 m</button>
+            <button type="button" onclick="iestatitDistanci(400)">400 m</button>
+            <button type="button" onclick="iestatitDistanci(1000)">1000 m</button>
+        </div>
+        <input type="number" id="distance" placeholder="Ievadi distanci (m)" step="any">
+    </div>
+
+    <div class="form-group">
+        <label for="laiks">Laiks (sekundēs):</label>
+        <input type="number" id="laiks" placeholder="Piemēram, 13.45" step="any">
+    </div>
+
+    <button class="aprekinat-btn" onclick="aprekinatAtrumu()">Aprēķināt ātrumu</button>
+
+    <div id="rezultats"></div>
+
+    <script>
+        // Palīgfunkcija ātrai distances izvēlei
+        function iestatitDistanci(metri) {
+            document.getElementById("distance").value = metri;
+        }
+
+        function aprekinatAtrumu() {
+            const s = parseFloat(document.getElementById("distance").value);
+            const t = parseFloat(document.getElementById("laiks").value);
+            const rezultataLauks = document.getElementById("rezultats");
+
+            rezultataLauks.style.display = "block";
+
+            // Pārbaudām ievadītos datus
+            if (isNaN(s) || isNaN(t)) {
+                rezultataLauks.className = "kluda";
+                rezultataLauks.innerHTML = "⚠️ Lūdzu, ievadi gan distanci, gan laiku!";
+                return;
+            }
+
+            if (s <= 0 || t <= 0) {
+                rezultataLauks.className = "kluda";
+                rezultataLauks.innerHTML = "⚠️ Distancei un laikam jābūt lielākiem par 0!";
+                return;
+            }
+
+            // Aprēķinām vidējo ātrumu (v = s / t)
+            const v = s / t;
+            const vKmh = v * 3.6;
+
+            // Izvadām rezultātu, noapaļojot līdz 2 zīmēm aiz komata (.toFixed(2))
+            rezultataLauks.className = "veiksmigs";
+            rezultataLauks.innerHTML = `
+                Vidējais ātrums:
+                <span class="lielais-skaitlis">${v.toFixed(2)} m/s</span>
+                <small>(tas ir ${vKmh.toFixed(2)} km/h)</small>
+            `;
+        }
+    </script>
+
+</body>
+</html>
